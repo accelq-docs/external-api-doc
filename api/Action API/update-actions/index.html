@@ -25,11 +25,11 @@ html body{padding:0;margin:0}.api-doc[data-astro-cid-hoo3v4jr]{max-width:100%}.a
 
 <h4>Custom field rules</h4>
 
-<p><em> Custom field names are case-insensitive.</p>
-<p></em> A custom field that does not exist in the project causes the request to fail with an error.</p>
-<p>* A custom field with an empty value is ignored and keeps its current value.</p>
-
-<table><thead><tr><th>Field type</th><th>Value format</th></tr></thead><tbody><tr><td>Text, Text area</td><td>Plain text of up to 4096 characters.</td></tr><tr><td>Date</td><td>Date in <code>MM/dd/yyyy</code> format, for example <code>12/31/2026</code>.</td></tr><tr><td>Boolean</td><td><code>True</code> or <code>False</code>. The values <code>1</code> and <code>0</code> are also accepted.</td></tr><tr><td>User list</td><td>Email address of a user that exists in the project.</td></tr><tr><td>Single select</td><td>An option that exists for the field.</td></tr><tr><td>Multi-select</td><td>Options separated by commas, for example <code>chrome,firefox</code>. To include a comma in an option , write it as <code>\\,</code>. For example, <code>chrome\\,browser</code> selects the single option <code>chrome,browser</code>.</td></tr></tbody></table>
+<ul><li>Custom field names are case-insensitive.</li>
+<li>A custom field that does not exist in the project causes the request to fail with an error.</li>
+<li>A custom field with an empty value is ignored and keeps its current value.</li>
+</ul>
+<table><thead><tr><th>Field type</th><th>Value format</th></tr></thead><tbody><tr><td>Text, Text area</td><td>Plain text of up to 4096 characters.</td></tr><tr><td>Date</td><td>Date in <code>MM/dd/yyyy</code> format, for example <code>12/31/2026</code>.</td></tr><tr><td>Boolean</td><td><code>True</code> or <code>False</code>. The values <code>1</code> and <code>0</code> are also accepted.</td></tr><tr><td>User list</td><td>Email address of a user that exists in the project.</td></tr><tr><td>Single select</td><td>An option that exists for the field.</td></tr><tr><td>Multi-select</td><td>Options separated by commas, for example <code>chrome,firefox</code>. To include a comma in an option name, write it as <code>\\,</code> in the JSON body. For example, <code>chrome\\,browser</code> selects the single option <code>chrome,browser</code>.</td></tr></tbody></table>
 <div class="endpoint-bar"><span class="method method-patch">PATCH</span><code class="endpoint-url">{accelqLoginUrl}/awb/api/2.0/{tenantCode}/{projectCode}/ctx/actions/bulk-update</code></div>
 
 <h2>Headers</h2>
@@ -41,6 +41,19 @@ html body{padding:0;margin:0}.api-doc[data-astro-cid-hoo3v4jr]{max-width:100%}.a
 <div id="parameters-container">
 <table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>accelqLoginUrl</code></td><td>string</td><td>Yes</td><td>The AccelQ login URL for API access.</td></tr><tr><td><code>tenantCode</code></td><td>string</td><td>Yes</td><td>Tenant code for identifying the organization.</td></tr><tr><td><code>projectCode</code></td><td>string</td><td>Yes</td><td>Project Code found under Auth properties of ACCELQ User Profile.</td></tr><tr><td><code>user_id</code></td><td>string</td><td>Yes</td><td>Login username (email)</td></tr><tr><td><code>api_key</code></td><td>string</td><td>Yes</td><td>API key of the user for authentication</td></tr></tbody></table></div>
 
+<div class="example-selector-section">
+<label for="doc-example-selector"><strong>Select Examples:</strong></label>
+<select id="doc-example-selector" class="example-dropdown">
+<option value="0" selected>updateAll</option>
+<option value="1">updateStatus</option>
+<option value="2">tagsAppend</option>
+<option value="3">tagsOverride</option>
+<option value="4">customFields</option>
+<option value="5">customFieldsMixed</option>
+<option value="6">multiSelectAppend</option>
+<option value="7">multiSelectOverride</option>
+</select>
+</div>
 
 
 <h2>Request Body</h2>
@@ -55,9 +68,9 @@ html body{padding:0;margin:0}.api-doc[data-astro-cid-hoo3v4jr]{max-width:100%}.a
     "tags": {
       "entries": [
         "smoke",
-        "login"
+        "regression"
       ],
-      "updateType": "OVERRIDE"
+      "updateType": "APPEND"
     },
     "customFields": {
       "entries": {
@@ -67,17 +80,6 @@ html body{padding:0;margin:0}.api-doc[data-astro-cid-hoo3v4jr]{max-width:100%}.a
         "Reviewer": "john.doe@company.com",
         "Priority": "High"
       }
-    }
-  },
-  {
-    "actionIds": [
-      110
-    ],
-    "customFields": {
-      "entries": {
-        "Browser": "chrome,firefox"
-      },
-      "updateType": "APPEND"
     }
   }
 ]
@@ -154,9 +156,9 @@ cURL Command Builder
     &quot;tags&quot;: {
       &quot;entries&quot;: [
         &quot;smoke&quot;,
-        &quot;login&quot;
+        &quot;regression&quot;
       ],
-      &quot;updateType&quot;: &quot;OVERRIDE&quot;
+      &quot;updateType&quot;: &quot;APPEND&quot;
     },
     &quot;customFields&quot;: {
       &quot;entries&quot;: {
@@ -166,17 +168,6 @@ cURL Command Builder
         &quot;Reviewer&quot;: &quot;john.doe@company.com&quot;,
         &quot;Priority&quot;: &quot;High&quot;
       }
-    }
-  },
-  {
-    &quot;actionIds&quot;: [
-      110
-    ],
-    &quot;customFields&quot;: {
-      &quot;entries&quot;: {
-        &quot;Browser&quot;: &quot;chrome,firefox&quot;
-      },
-      &quot;updateType&quot;: &quot;APPEND&quot;
     }
   }
 ]&#39;</pre> </div> </section> </article>  </main> <script>
@@ -227,7 +218,7 @@ cURL Command Builder
 				);
 			});
 			observer.observe(document.body);
-		</script> </body> </html>  <script>(function(){const interactiveData = {"method":"PATCH","request_url":"{accelqLoginUrl}/awb/api/2.0/{tenantCode}/{projectCode}/ctx/actions/bulk-update","headers":{"user_id":"Login username (email)","api_key":"API key of the user for authentication","Content-Type":"application/json","Accept":"application/json"},"parameters":{"accelqLoginUrl":{"type":"string","description":"The AccelQ login URL for API access.","required":true,"default":"https://org.accelq.io","in":"path"},"tenantCode":{"type":"string","description":"Tenant code for identifying the organization.","required":true,"default":"tenantCode","in":"path"},"projectCode":{"type":"string","description":"Project Code found under Auth properties of ACCELQ User Profile.","required":true,"default":"projectCode","in":"path"},"user_id":{"type":"string","description":"Login username (email)","required":true,"default":"","in":"header"},"api_key":{"type":"string","description":"API key of the user for authentication","required":true,"default":"","in":"header"}},"curlContent":"curl -X PATCH \"${{accelqLoginUrl}}/awb/api/2.0/${{tenantCode}}/${{projectCode}}/ctx/actions/bulk-update\" \\\n  -H \"user_id: ${{user_id}}\" \\\n  -H \"api_key: ${{api_key}}\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Accept: application/json\" \\\n  -d '[\n  {\n    \"actionIds\": [\n      101,\n      102\n    ],\n    \"status\": \"In Progress\",\n    \"tags\": {\n      \"entries\": [\n        \"smoke\",\n        \"login\"\n      ],\n      \"updateType\": \"OVERRIDE\"\n    },\n    \"customFields\": {\n      \"entries\": {\n        \"Summary\": \"Login flow validated\",\n        \"Release Date\": \"12/31/2026\",\n        \"Automated\": \"True\",\n        \"Reviewer\": \"john.doe@company.com\",\n        \"Priority\": \"High\"\n      }\n    }\n  },\n  {\n    \"actionIds\": [\n      110\n    ],\n    \"customFields\": {\n      \"entries\": {\n        \"Browser\": \"chrome,firefox\"\n      },\n      \"updateType\": \"APPEND\"\n    }\n  }\n]'","payloadExamples":[],"defaultParameters":{"accelqLoginUrl":{"type":"string","description":"The AccelQ login URL for API access.","required":true,"default":"https://org.accelq.io","in":"path"},"tenantCode":{"type":"string","description":"Tenant code for identifying the organization.","required":true,"default":"tenantCode","in":"path"},"projectCode":{"type":"string","description":"Project Code found under Auth properties of ACCELQ User Profile.","required":true,"default":"projectCode","in":"path"},"user_id":{"type":"string","description":"Login username (email)","required":true,"default":"","in":"header"},"api_key":{"type":"string","description":"API key of the user for authentication","required":true,"default":"","in":"header"}}};
+		</script> </body> </html>  <script>(function(){const interactiveData = {"method":"PATCH","request_url":"{accelqLoginUrl}/awb/api/2.0/{tenantCode}/{projectCode}/ctx/actions/bulk-update","headers":{"user_id":"Login username (email)","api_key":"API key of the user for authentication","Content-Type":"application/json","Accept":"application/json"},"parameters":{"accelqLoginUrl":{"type":"string","description":"The AccelQ login URL for API access.","required":true,"default":"https://org.accelq.io","in":"path"},"tenantCode":{"type":"string","description":"Tenant code for identifying the organization.","required":true,"default":"tenantCode","in":"path"},"projectCode":{"type":"string","description":"Project Code found under Auth properties of ACCELQ User Profile.","required":true,"default":"projectCode","in":"path"},"user_id":{"type":"string","description":"Login username (email)","required":true,"default":"","in":"header"},"api_key":{"type":"string","description":"API key of the user for authentication","required":true,"default":"","in":"header"}},"curlContent":"curl -X PATCH \"${{accelqLoginUrl}}/awb/api/2.0/${{tenantCode}}/${{projectCode}}/ctx/actions/bulk-update\" \\\n  -H \"user_id: ${{user_id}}\" \\\n  -H \"api_key: ${{api_key}}\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Accept: application/json\" \\\n  -d '[\n  {\n    \"actionIds\": [\n      101,\n      102\n    ],\n    \"status\": \"In Progress\",\n    \"tags\": {\n      \"entries\": [\n        \"smoke\",\n        \"regression\"\n      ],\n      \"updateType\": \"APPEND\"\n    },\n    \"customFields\": {\n      \"entries\": {\n        \"Summary\": \"Login flow validated\",\n        \"Release Date\": \"12/31/2026\",\n        \"Automated\": \"True\",\n        \"Reviewer\": \"john.doe@company.com\",\n        \"Priority\": \"High\"\n      }\n    }\n  }\n]'","payloadExamples":[{"name":"updateAll","payload":"[\n  {\n    \"actionIds\": [\n      101,\n      102\n    ],\n    \"status\": \"In Progress\",\n    \"tags\": {\n      \"entries\": [\n        \"smoke\",\n        \"regression\"\n      ],\n      \"updateType\": \"APPEND\"\n    },\n    \"customFields\": {\n      \"entries\": {\n        \"Summary\": \"Login flow validated\",\n        \"Release Date\": \"12/31/2026\",\n        \"Automated\": \"True\",\n        \"Reviewer\": \"john.doe@company.com\",\n        \"Priority\": \"High\"\n      }\n    }\n  }\n]"},{"name":"updateStatus","payload":"[\n  {\n    \"actionIds\": [\n      101,\n      102\n    ],\n    \"status\": \"In Progress\"\n  }\n]"},{"name":"tagsAppend","payload":"[\n  {\n    \"actionIds\": [\n      101,\n      102\n    ],\n    \"tags\": {\n      \"entries\": [\n        \"smoke\",\n        \"regression\"\n      ],\n      \"updateType\": \"APPEND\"\n    }\n  }\n]"},{"name":"tagsOverride","payload":"[\n  {\n    \"actionIds\": [\n      101,\n      102\n    ],\n    \"tags\": {\n      \"entries\": [\n        \"smoke\",\n        \"login\"\n      ],\n      \"updateType\": \"OVERRIDE\"\n    }\n  }\n]"},{"name":"customFields","payload":"[\n  {\n    \"actionIds\": [\n      101,\n      102\n    ],\n    \"customFields\": {\n      \"entries\": {\n        \"Summary\": \"Login flow validated\",\n        \"Release Date\": \"12/31/2026\",\n        \"Automated\": \"True\",\n        \"Reviewer\": \"john.doe@company.com\",\n        \"Priority\": \"High\"\n      }\n    }\n  }\n]"},{"name":"customFieldsMixed","payload":"[\n  {\n    \"actionIds\": [\n      101,\n      102\n    ],\n    \"customFields\": {\n      \"entries\": {\n        \"Priority\": \"High\",\n        \"Release Date\": \"12/31/2026\",\n        \"Browser\": \"chrome,firefox\"\n      },\n      \"updateType\": \"APPEND\"\n    }\n  }\n]"},{"name":"multiSelectAppend","payload":"[\n  {\n    \"actionIds\": [\n      101,\n      102\n    ],\n    \"customFields\": {\n      \"entries\": {\n        \"Browser\": \"chrome,firefox\"\n      },\n      \"updateType\": \"APPEND\"\n    }\n  }\n]"},{"name":"multiSelectOverride","payload":"[\n  {\n    \"actionIds\": [\n      101,\n      102\n    ],\n    \"customFields\": {\n      \"entries\": {\n        \"Browser\": \"chrome,firefox\"\n      },\n      \"updateType\": \"OVERRIDE\"\n    }\n  }\n]"}],"defaultParameters":{"accelqLoginUrl":{"type":"string","description":"The AccelQ login URL for API access.","required":true,"default":"https://org.accelq.io","in":"path"},"tenantCode":{"type":"string","description":"Tenant code for identifying the organization.","required":true,"default":"tenantCode","in":"path"},"projectCode":{"type":"string","description":"Project Code found under Auth properties of ACCELQ User Profile.","required":true,"default":"projectCode","in":"path"},"user_id":{"type":"string","description":"Login username (email)","required":true,"default":"","in":"header"},"api_key":{"type":"string","description":"API key of the user for authentication","required":true,"default":"","in":"header"}}};
 
   // Check for embed mode via query parameter
   (function() {

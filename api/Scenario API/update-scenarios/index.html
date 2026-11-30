@@ -15,11 +15,11 @@ html body{padding:0;margin:0}.api-doc[data-astro-cid-hoo3v4jr]{max-width:100%}.a
 
 <h4>Custom field rules</h4>
 
-<p><em> Custom field names are case-insensitive.</p>
-<p></em> A custom field that does not exist in the project causes the request to fail with an error.</p>
-<p>* A custom field with an empty value is ignored and keeps its current value.</p>
-
-<table><thead><tr><th>Field type</th><th>Value format</th></tr></thead><tbody><tr><td>Text, Text area</td><td>Plain text of up to 4096 characters.</td></tr><tr><td>Date</td><td>Date in <code>MM/dd/yyyy</code> format, for example <code>12/31/2026</code>.</td></tr><tr><td>Boolean</td><td><code>True</code> or <code>False</code>. The values <code>1</code> and <code>0</code> are also accepted.</td></tr><tr><td>User list</td><td>Email address of a user that exists in the project.</td></tr><tr><td>Single select</td><td>An option that exists for the field.</td></tr><tr><td>Multi-select</td><td>Option names separated by commas, for example <code>chrome,firefox</code>. To include a comma in an option name, write it as <code>\\,</code>. For example, <code>chrome\\,browser</code> selects the single option <code>chrome,browser</code>.</td></tr></tbody></table>
+<ul><li>Custom field names are case-insensitive.</li>
+<li>A custom field that does not exist in the project causes the request to fail with an error.</li>
+<li>A custom field with an empty value is ignored and keeps its current value.</li>
+</ul>
+<table><thead><tr><th>Field type</th><th>Value format</th></tr></thead><tbody><tr><td>Text, Text area</td><td>Plain text of up to 4096 characters.</td></tr><tr><td>Date</td><td>Date in <code>MM/dd/yyyy</code> format, for example <code>12/31/2026</code>.</td></tr><tr><td>Boolean</td><td><code>True</code> or <code>False</code>. The values <code>1</code> and <code>0</code> are also accepted.</td></tr><tr><td>User list</td><td>Email address of a user that exists in the project.</td></tr><tr><td>Single select</td><td>An option that exists for the field.</td></tr><tr><td>Multi-select</td><td>Option names separated by commas, for example <code>chrome,firefox</code>. To include a comma in an option name, write it as <code>\\,</code> in the JSON body. For example, <code>chrome\\,browser</code> selects the single option <code>chrome,browser</code>.</td></tr></tbody></table>
 <div class="endpoint-bar"><span class="method method-patch">PATCH</span><code class="endpoint-url">{accelqLoginUrl}/awb/api/2.0/{tenantCode}/{projectCode}/scn/scenarios/{scenarioType}/bulk-update</code></div>
 
 <h2>Headers</h2>
